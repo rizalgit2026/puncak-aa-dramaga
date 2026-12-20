@@ -24,14 +24,23 @@ window.ngomong = function(teks){
 };
 window.panduJalan = function(){ ngomong('Wilujeng sumping, Baraya! Dari Dramaga, ambil Jalan Raya Dramaga ke arah Bogor Kota, terus ke Ciawi, naik ke Puncak Pass. Kalau macet di Gadog, belok ke jalur alternatif via Ciawi - Sukabumi, lebih sepi. Hati-hati, jangan ngebut di turunan!'); };
 window.ceritaAa = function(){ ngomong('Saya Aa Dramaga, asli Dramaga Bogor. Dulu saya sering naik ke Puncak naik motor, kehujanan, macet-macetan. Makanya saya bikin web ini, biar Baraya nggak ngalamin nasib kayak saya. Cek cuaca dulu, cek macet dulu, baru gas!'); };
-window.bukaCCTV = function(lokasi){
-  if(lokasi == 'Gadog'){ window.open('https://www.google.com/search?q=CCTV+Gadog+Puncak+Bogor+live', '_blank'); }
-  else if(lokasi == 'Ciawi'){ window.open('https://www.google.com/search?q=CCTV+Ciawi+Puncak+Bogor+live', '_blank'); }
-  else if(lokasi == 'Megamendung'){ window.open('https://www.google.com/search?q=CCTV+Megamendung+Puncak+live', '_blank'); }
-  else if(lokasi == 'Puncak Pass'){ window.open('https://www.google.com/search?q=CCTV+Puncak+Pass+Bogor+live', '_blank'); }
-  else { window.open('https://lewatmana.com/cctv', '_blank'); }
-  ngomong('Sebentar ya, Baraya! Saya bukain CCTV ' + lokasi + ' biar Baraya bisa liat macetnya langsung dari kamera!');
+// ===== CCTV - UDAH GABUNG DI SINI, NGGAK PISAH LAGI =====
+window.gantiCCTV = function(lokasi){
+  const frame = document.getElementById('cctvUtama');
+  const judul = document.getElementById('cctvJudul');
+  const ket = document.getElementById('cctvKet');
+  if(!frame) return;
+  if(lokasi == 'Gadog'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV SIMPANG GADOG - LIVE'; ket.textContent = 'Pintu masuk Puncak, paling macet!'; }
+  else if(lokasi == 'Cisarua'){ frame.src = 'https://www.youtube.com/embed/AQd-p5hFtQo?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CISARUA - LIVE'; ket.textContent = 'Depan Polsek Cisarua, tengah-tengah!'; }
+  else if(lokasi == 'GunungMas'){ frame.src = 'https://www.youtube.com/embed/WSa_OemHOr8?autoplay=1&mute=1'; judul.textContent = '📹 CCTV GUNUNG MAS - LIVE'; ket.textContent = 'Arah Puncak Pass, sepi atau rame?'; }
+  else if(lokasi == 'Ciawi'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CIAWI / GADOG - LIVE'; ket.textContent = 'Akses dari Tol Ciawi!'; }
+  ngomong('Saya ganti CCTV-nya ke ' + lokasi + ' ya, Baraya! Liat langsung macetnya!');
 };
+window.bukaCCTV = function(lokasi){
+  window.open('https://cekpuncak.id', '_blank');
+  ngomong('Saya bukain web resmi Polres Bogor ya, Baraya! Di situ ada semua CCTV Puncak lengkap!');
+};
+// ===== SAMPAI SINI CCTV-nya =====
 window.bukaMaps = function(q){ window.open('https://www.google.com/maps/search/' + encodeURIComponent(q), '_blank'); };
 const LOKASI = [{n:'Puncak Pass',lat:-6.7,lon:107.02},{n:'Cisarua',lat:-6.68,lon:106.94},{n:'Cipanas',lat:-6.73,lon:107.04},{n:'Gadog',lat:-6.66,lon:106.88}];
 let lokAktif = 0;
