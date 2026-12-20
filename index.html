@@ -8,26 +8,79 @@
 </head>
 <body>
 <div id="animasi"></div>
-<div class="card"><h1>🌦️ PUNCAK AA DRAMAGA</h1><p class="sub" id="jamUpdate">Memuat cuaca Puncak...</p>
-<div class="big" id="suhu">--°</div><div class="status" id="kondisi">---</div><div class="warn aman" id="peringatan">Memuat...</div>
-<div class="grid" style="margin-top:12px"><div class="item"><span>💧 Kelembapan</span><b id="lembab">--%</b></div><div class="item"><span>🌧️ Hujan</span><b id="hujan">-- mm</b></div><div class="item"><span>💨 Angin</span><b id="angin">-- km/j</b></div><div class="item"><span>👁️ Jarak Pandang</span><b id="pandang">-- km</b></div></div>
+
+<div class="card">
+<h1>🌦️ PUNCAK AA DRAMAGA</h1>
+<p class="sub" id="jamUpdate">Memuat cuaca Puncak...</p>
+<div class="big" id="suhu">--°</div>
+<div class="status" id="kondisi">---</div>
+<div class="warn aman" id="peringatan">Memuat...</div>
+<div class="grid" style="margin-top:12px">
+<div class="item"><span>💧 Kelembapan</span><b id="lembab">--%</b></div>
+<div class="item"><span>🌧️ Hujan</span><b id="hujan">-- mm</b></div>
+<div class="item"><span>💨 Angin</span><b id="angin">-- km/j</b></div>
+<div class="item"><span>👁️ Jarak Pandang</span><b id="pandang">-- km</b></div>
+</div>
 <div style="margin-top:12px"><b>Per Jam Hari Ini</b><div class="jam" id="perJam"></div></div>
 <div class="lokasi" id="lokasiBtn" style="margin-top:12px"></div>
-<button class="btn" onclick="refreshCuaca()">🔄 Refresh Cuaca</button></div>
-<div class="card"><h1>🚗 Macet Puncak?</h1><p class="sub">Cek per segmen - Update: <span id="jamMacet">--:--</span></p><div id="listSegmen" style="margin-top:12px"></div>
-<div class="nav"><button style="background:#22c55e" onclick="bukaMaps('Puncak Pass Bogor')">📍 Google Maps</button><button style="background:#3b82f6;color:#fff" onclick="bukaMaps('Puncak Bogor macet')">🚗 Rute Macet</button></div>
-<button class="btn btn2" onclick="refreshMacet()">🔄 Refresh Macet</button><div class="kota" id="kotaBtn" style="margin-top:12px"></div></div>
-<div class="card"><h1>🗺️ Jalur Alternatif</h1><div id="listJalur"></div></div>
-<div class="card"><h1>🎤 Aa Dramaga Ngomong</h1><p class="sub">Klik Putar, bibir Aa bakal gerak pas ngomong.</p>
-<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-suara" style="flex:1;margin:0" id="btnSuara" onclick="toggleSuara()">🔊 Suara: ON</button></div>
+<button class="btn" onclick="refreshCuaca()">🔄 Refresh Cuaca</button>
+</div>
+
+<div class="card">
+<h1>🚗 Macet Puncak?</h1>
+<p class="sub">Cek per segmen - Update: <span id="jamMacet">--:--</span></p>
+<div id="listSegmen" style="margin-top:12px"></div>
+<div class="nav">
+<button style="background:#22c55e" onclick="bukaMaps('Puncak Pass Bogor')">📍 Google Maps</button>
+<button style="background:#3b82f6;color:#fff" onclick="bukaMaps('Puncak Bogor macet')">🚗 Rute Macet</button>
+</div>
+<button class="btn btn2" onclick="refreshMacet()">🔄 Refresh Macet</button>
+<div class="kota" id="kotaBtn" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+<h1>📹 CCTV Puncak Live</h1>
+<p class="sub">Liat macetnya langsung dari kamera, biar nggak ketipu!</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+<button class="btn" style="background:#ef4444;color:#fff;margin:0" onclick="bukaCCTV('Gadog')">📹 CCTV GADOG<br><small style="color:#fff;font-weight:normal">Paling macet!</small></button>
+<button class="btn" style="background:#f97316;color:#fff;margin:0" onclick="bukaCCTV('Ciawi')">📹 CCTV CIAWI<br><small style="color:#fff;font-weight:normal">Pintu masuk Puncak</small></button>
+<button class="btn" style="background:#eab308;color:#111;margin:0" onclick="bukaCCTV('Megamendung')">📹 CCTV MEGAMENDUNG<br><small style="color:#111;font-weight:normal">Tengah-tengah</small></button>
+<button class="btn" style="background:#22c55e;color:#111;margin:0" onclick="bukaCCTV('Puncak Pass')">📹 CCTV PUNCAK PASS<br><small style="color:#111;font-weight:normal">Paling atas</small></button>
+</div>
+<button class="btn btn2" onclick="bukaCCTV('Semua')">📹 LIAT SEMUA CCTV PUNCAK</button>
+<small>Source: CCTV Dishub Bogor + Lewatmana. Kalau satu nggak kebuka, coba yang lain ya, kadang CCTV-nya mati.</small>
+</div>
+
+<div class="card">
+<h1>🗺️ Jalur Alternatif</h1>
+<div id="listJalur"></div>
+</div>
+
+<div class="card">
+<h1>🎤 Aa Dramaga Ngomong</h1>
+<p class="sub">Klik Putar, bibir Aa bakal gerak pas ngomong.</p>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="btn btn-suara" style="flex:1;margin:0" id="btnSuara" onclick="toggleSuara()">🔊 Suara: ON</button>
+</div>
 <div class="volume"><span>🔊</span><input type="range" id="vol" min="0" max="100" value="90"><span id="volLabel">90%</span></div>
 <button class="btn btn-pandu" onclick="panduJalan()">🗣️ PANDU JALAN KE PUNCAK</button>
-<button class="btn btn3" onclick="ceritaAa()">📖 CERITA AA DRAMAGA</button></div>
-<div class="card"><h1>📍 Peta Puncak</h1><iframe src="https://www.google.com/maps?q=Puncak+Pass+Bogor&output=embed"></iframe></div>
-<div id="aaDramaga">
-<div class="foto-aa" id="priaAnim"><img src="aa-dramaga.jpg" alt="Aa Dramaga"><div class="mulut-aa" id="mulutAa"></div><div class="nama">AA DRAMAGA</div></div>
-<div class="bubble" id="bubbleAa">Assalamualaikum! Saya <b>Aa Dramaga</b>. Mau ke Puncak? Cek dulu cuaca + macet di atas, biar aman. Klik tombol suara di atas biar saya yang ngomong!</div>
+<button class="btn btn3" onclick="ceritaAa()">📖 CERITA AA DRAMAGA</button>
 </div>
+
+<div class="card">
+<h1>📍 Peta Puncak</h1>
+<iframe src="https://www.google.com/maps?q=Puncak+Pass+Bogor&output=embed"></iframe>
+</div>
+
+<div id="aaDramaga">
+<div class="foto-aa" id="priaAnim">
+<img src="aa-dramaga.jpg" alt="Aa Dramaga">
+<div class="mulut-aa"></div>
+<div class="nama">AA DRAMAGA</div>
+</div>
+<div class="bubble" id="bubbleAa">Assalamualaikum! Saya <b>Aa Dramaga</b>. Mau ke Puncak? Cek dulu cuaca + macet + CCTV di atas, biar aman. Klik tombol suara di atas biar saya yang ngomong!</div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
