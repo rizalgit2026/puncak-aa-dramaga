@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aa Dramaga - Cuaca + Jalur Puncak</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="animasi"></div>
+<h1>🌦️ CUACA + JALUR PUNCAK DARI KOTA KAMU</h1>
+<p class="sub">Ditemani Aa Dramaga - Wajah & Suara Asli Rizal!</p>
+
+<div class="card" style="border:2px solid #ff6b35">
+<b>🎤 AA DRAMAGA - Wajah & Suara Asli Rizal:</b>
+<p style="font-size:13px;color:#cbd5e1">Sekarang Aa-nya pakai foto Rizal, suaranya juga suara asli Rizal!</p>
+<audio id="audioAsli" src="aa-dramaga.ogg" preload="auto"></audio>
+<button class="btn btn-asli" onclick="putarSuaraAsli()">▶️ PUTAR SUARA ASLI AA DRAMAGA (Rekaman Rizal)</button>
+<button class="btn btn-pandu" onclick="aaBicara()">🎤 DENGARKAN INFO CUACA + JALAN</button>
+<button class="btn" style="background:#facc15;color:#111" onclick="putarKeduanya()">▶️ PUTAR KEDUANYA: Suara Asli Dulu, Baru Info Jalan</button>
+<button class="btn" style="background:white" onclick="stopSemua()">⏹️ BERHENTI SEMUA</button>
+<div id="statusSuara" style="font-size:12px;color:#94a3b8;margin-top:6px">Status: Siap.</div>
+</div>
+
+<div class="card" style="border:2px solid #ef4444">
+<b>🚨 INFO JALAN SEKARANG: Keluar Tol Gadog → Puncak Pass</b>
+<div style="background:#fef3c7;color:#111;padding:10px;border-radius:10px;font-size:13px;font-weight:bold" id="infoOneWay">⏳ Lagi cek jam...</div>
+<div style="margin-top:12px">
+<div class="segmen macet"><div class="no">1</div><div><b>Keluar Tol Ciawi → Simpang Gadog (2 KM)</b><span>🔴 MACET PARAH - Antrean sempat 3 KM.</span></div></div>
+<div class="segmen padat"><div class="no">2</div><div><b>Simpang Gadog → Megamendung (4 KM)</b><span>🟡 PADAT MERAYAP - Pasir Muncang & Megamendung.</span></div></div>
+<div class="segmen padat"><div class="no">3</div><div><b>Megamendung → Lokawiratama (3 KM)</b><span>🟡 PADAT - Banyak yang berhenti foto.</span></div></div>
+<div class="segmen macet"><div class="no">4</div><div><b>Lokawiratama → Pasar Cisarua (4 KM)</b><span>🔴 MACET PARAH - Pasar Cisarua titik tersempit!</span></div></div>
+<div class="segmen padat"><div class="no">5</div><div><b>Pasar Cisarua → Taman Safari (3 KM)</b><span>🟡 PADAT - Simpang Taman Safari.</span></div></div>
+<div class="segmen macet"><div class="no">6</div><div><b>Taman Safari → Gunung Mas (4 KM)</b><span>🔴 MACET PARAH - Tanjakan + rawan longsor.</span></div></div>
+<div class="segmen lancar"><div class="no">7</div><div><b>Gunung Mas → Puncak Pass (3 KM)</b><span>🟢 RELATIF LANCAR - Tinggal naik dikit!</span></div></div>
+</div>
+<p style="font-size:13px;line-height:1.6"><b>⏱️ Estimasi Gadog → Puncak Pass:</b> Lancar 45 menit - 1 jam. Padat (Nataru): <b>2,5 - 4 jam!</b> Total ~23 KM</p>
+<button class="btn btn2" onclick="window.location.href='https://cekpuncak.id'">📹 CEK CCTV LIVE RESMI POLRES BOGOR</button>
+<button class="btn btn3" onclick="window.location.href='https://www.google.com/maps/search/?api=1&query=Gadog+Puncak+Bogor'">🗺️ CEK MACET DI GOOGLE MAPS</button>
+</div>
+
+<div class="card">
+<b>🔊 SUARA CUACA:</b>
+<button id="btnSuara" class="btn btn-suara off" onclick="toggleSuara()">🔇 SUARA HUJAN MATI - KLIK UNTUK NYALAKAN</button>
+<div class="volume"><span>🔈</span><input type="range" min="0" max="100" value="60" oninput="setVolume(this.value)"><span>🔊</span></div>
+</div>
+
+<div class="card" style="border:2px solid #f59e0b">
+<b>📍 TEMAN KAMU DARI MANA? Klik Kota Asal:</b>
+<div class="kota" id="kotaBtn" style="margin-top:10px"></div>
+<div id="ruteKota" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+<b>🌦️ Pilih Lokasi Cuaca:</b>
+<div class="lokasi" id="lokasiBtn" style="margin-top:10px"></div>
+<p class="sub" id="waktu">Memuat...</p>
+<div class="big" id="suhu">--°</div>
+<div class="status" id="kondisi">Memuat...</div>
+<div id="alert" class="warn waspada">⏳ Cek data hujan...</div>
+<div class="grid" style="margin-top:12px">
+<div class="item"><span>💧 Hujan</span><b id="hujan">-- mm</b></div>
+<div class="item"><span>💨 Angin</span><b id="angin">-- km/j</b></div>
+<div class="item"><span>💦 Lembab</span><b id="lembab">--%</b></div>
+<div class="item"><span>👁️ Pandang</span><b id="pandang">-- km</b></div>
+</div>
+</div>
+
+<div class="card"><b>🕐 Per Jam Hari Ini</b><div class="jam" id="perjam" style="margin-top:10px"></div></div>
+
+<div class="card">
+<b>🛣️ JALUR ALTERNATIF - Kalau Gadog Macet</b>
+<div class="jalur rekomendasi">
+<span class="badge kuning">⭐ VIA BUKIT PELANGI - JALUR RESMI POLISI</span>
+<h3>Via Sentul → Bukit Pelangi → Megamendung</h3>
+<p>📍 Keluar Tol Sentul Selatan → Babakan Madang → Bukit Pelangi → Jembatan Megamendung. Langsung tembus Megamendung, nggak lewat Gadog!</p>
+<div class="nav"><button style="background:#3b82f6;color:white" onclick="nav('Sentul Selatan','Megamendung via Bukit Pelangi')">🗺️ Navigasi Maps</button><button style="background:#22c55e" onclick="navWaze('Sentul','Megamendung')">🚙 Waze</button></div>
+</div>
+<div class="jalur">
+<span class="badge kuning">⭐ VIA JONGGOL - PUNCAK 2</span>
+<h3>Via Jonggol → Sukamakmur → Cipanas</h3>
+<p>📍 Cibubur → Jonggol → Sukamakmur → Cipanas → Puncak. Sepi, pemandangan bagus!</p>
+<div class="nav"><button style="background:#3b82f6;color:white" onclick="nav('Cibubur','Cipanas via Sukamakmur')">🗺️ Navigasi Maps</button><button style="background:#22c55e" onclick="navWaze('Cibubur','Cipanas')">🚙 Waze</button></div>
+</div>
+</div>
+
+<div class="card">
+<b>🚗 PETA MACET LIVE - <span id="namaLokasiMap">Puncak Pass</span></b>
+<div style="margin-top:10px"><iframe id="mapsFrame" src="https://maps.google.com/maps?q=-6.7,106.99&z=13&output=embed"></iframe></div>
+<button class="btn btn2" onclick="bukaMaps()">🗺️ BUKA DI GOOGLE MAPS</button>
+<button class="btn btn3" onclick="bukaWaze()">🚙 BUKA DI WAZE</button>
+</div>
+
+<div class="card">
+<button class="btn" onclick="share()">📤 BAGIKAN KE GRUP WA</button>
+<button class="btn" style="background:white" onclick="load()">🔄 REFRESH CUACA</button>
+</div>
+
+<div id="aaDramaga">
+  <div class="foto-aa" id="priaAnim">
+    <div class="peci"></div>
+    <img src="aa-dramaga.jpg" alt="Aa Dramaga - Rizal" onerror="this.src='https://via.placeholder.com/84x104?text=AA+DRAMAGA'">
+    <div class="tangan-kanan">👋</div>
+    <div class="nama">AA DRAMAGA</div>
+  </div>
+  <div class="bubble" id="bubbleAa">Wilujeng sumping! Saya <b>Aa Dramaga</b> 👋<br>Ini wajah asli saya, Rizal! Klik tombol <b>▶️ Putar Suara Asli</b>, dengerin suara asli saya!</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
