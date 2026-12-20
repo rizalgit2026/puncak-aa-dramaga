@@ -24,23 +24,20 @@ window.ngomong = function(teks){
 };
 window.panduJalan = function(){ ngomong('Wilujeng sumping, Baraya! Dari Dramaga, ambil Jalan Raya Dramaga ke arah Bogor Kota, terus ke Ciawi, naik ke Puncak Pass. Kalau macet di Gadog, belok ke jalur alternatif via Ciawi - Sukabumi, lebih sepi. Hati-hati, jangan ngebut di turunan!'); };
 window.ceritaAa = function(){ ngomong('Saya Aa Dramaga, asli Dramaga Bogor. Dulu saya sering naik ke Puncak naik motor, kehujanan, macet-macetan. Makanya saya bikin web ini, biar Baraya nggak ngalamin nasib kayak saya. Cek cuaca dulu, cek macet dulu, baru gas!'); };
-// ===== CCTV - UDAH GABUNG DI SINI, NGGAK PISAH LAGI =====
+// CCTV MONITOR
 window.gantiCCTV = function(lokasi){
   const frame = document.getElementById('cctvUtama');
   const judul = document.getElementById('cctvJudul');
+  const judul2 = document.getElementById('cctvJudul2');
   const ket = document.getElementById('cctvKet');
   if(!frame) return;
-  if(lokasi == 'Gadog'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV SIMPANG GADOG - LIVE'; ket.textContent = 'Pintu masuk Puncak, paling macet!'; }
-  else if(lokasi == 'Cisarua'){ frame.src = 'https://www.youtube.com/embed/AQd-p5hFtQo?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CISARUA - LIVE'; ket.textContent = 'Depan Polsek Cisarua, tengah-tengah!'; }
-  else if(lokasi == 'GunungMas'){ frame.src = 'https://www.youtube.com/embed/WSa_OemHOr8?autoplay=1&mute=1'; judul.textContent = '📹 CCTV GUNUNG MAS - LIVE'; ket.textContent = 'Arah Puncak Pass, sepi atau rame?'; }
-  else if(lokasi == 'Ciawi'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CIAWI / GADOG - LIVE'; ket.textContent = 'Akses dari Tol Ciawi!'; }
+  if(lokasi == 'Gadog'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV SIMPANG GADOG - LIVE'; if(judul2) judul2.textContent = 'GADOG'; ket.textContent = 'Pintu masuk Puncak, paling macet!'; }
+  else if(lokasi == 'Cisarua'){ frame.src = 'https://www.youtube.com/embed/AQd-p5hFtQo?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CISARUA - LIVE'; if(judul2) judul2.textContent = 'CISARUA'; ket.textContent = 'Depan Polsek Cisarua, tengah-tengah!'; }
+  else if(lokasi == 'GunungMas'){ frame.src = 'https://www.youtube.com/embed/WSa_OemHOr8?autoplay=1&mute=1'; judul.textContent = '📹 CCTV GUNUNG MAS - LIVE'; if(judul2) judul2.textContent = 'GUNUNG MAS'; ket.textContent = 'Arah Puncak Pass, sepi atau rame?'; }
+  else if(lokasi == 'Ciawi'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CIAWI / GADOG - LIVE'; if(judul2) judul2.textContent = 'CIAWI'; ket.textContent = 'Akses dari Tol Ciawi!'; }
   ngomong('Saya ganti CCTV-nya ke ' + lokasi + ' ya, Baraya! Liat langsung macetnya!');
 };
-window.bukaCCTV = function(lokasi){
-  window.open('https://cekpuncak.id', '_blank');
-  ngomong('Saya bukain web resmi Polres Bogor ya, Baraya! Di situ ada semua CCTV Puncak lengkap!');
-};
-// ===== SAMPAI SINI CCTV-nya =====
+window.bukaCCTV = function(){ window.open('https://cekpuncak.id', '_blank'); ngomong('Saya bukain web resmi Polres Bogor ya, Baraya! Di situ ada semua CCTV Puncak lengkap!'); };
 window.bukaMaps = function(q){ window.open('https://www.google.com/maps/search/' + encodeURIComponent(q), '_blank'); };
 const LOKASI = [{n:'Puncak Pass',lat:-6.7,lon:107.02},{n:'Cisarua',lat:-6.68,lon:106.94},{n:'Cipanas',lat:-6.73,lon:107.04},{n:'Gadog',lat:-6.66,lon:106.88}];
 let lokAktif = 0;
@@ -54,7 +51,10 @@ if(boxLok){
     boxLok.appendChild(b);
   });
 }
+// REFRESH - BISA DITEKEN, ADA ANIMASI MUTER
 window.refreshCuaca = async function(){
+  const btn = document.getElementById('btnRefreshCuaca');
+  if(btn){ btn.classList.add('loading'); btn.textContent = '⏳ Lagi Refresh...'; }
   try{
     const l = LOKASI[lokAktif];
     const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+l.lat+'&longitude='+l.lon+'&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&timezone=Asia%2FJakarta&forecast_days=1');
@@ -84,29 +84,49 @@ window.refreshCuaca = async function(){
     document.getElementById('perJam').innerHTML = h;
     animasiCuaca(warn);
   }catch(e){ const k = document.getElementById('kondisi'); if(k) k.textContent = 'Gagal load - cek internet'; }
+  if(btn){ setTimeout(function(){ btn.classList.remove('loading'); btn.textContent = '🔄 Refresh Cuaca'; }, 600); }
 };
+let petirTimer = null;
 function animasiCuaca(tipe){
   const a = document.getElementById('animasi'); if(!a) return;
-  if(tipe == 'hujan'){
-    let s = '';
-    for(let i=0;i<60;i++) s += '<div class="drop" style="left:' + (Math.random()*100) + '%;animation-duration:' + (0.5+Math.random()*0.5) + 's;animation-delay:' + Math.random() + 's"></div>';
-    a.innerHTML = s + '<div class="flash"></div>';
+  if(petirTimer) clearInterval(petirTimer);
+  document.body.classList.toggle('hujan-mode', tipe=='hujan');
+  if(tipe=='hujan'){
+    let s = '<div class="gelap-hujan"></div>';
+    for(let i=0;i<140;i++){
+      const tebal = Math.random() > 0.7 ? ' tebal' : '';
+      s += '<div class="drop' + tebal + '" style="left:' + (Math.random()*100) + '%;animation-duration:' + (0.45+Math.random()*0.45) + 's;animation-delay:' + Math.random() + 's;opacity:' + (0.4+Math.random()*0.6) + '"></div>';
+    }
+    for(let i=0;i<18;i++) s += '<div class="cipratan" style="left:' + (Math.random()*100) + '%;animation-delay:' + (Math.random()*0.5) + 's"></div>';
+    s += '<div class="cloud cloud1 cloud-gelap"></div><div class="cloud cloud2 cloud-gelap"></div><div class="flash" id="flashPetir"></div><div class="petir-garis" id="garisPetir"></div>';
+    a.innerHTML = s;
+    // Petir nyambar random tiap 2.5 - 5 detik
+    petirTimer = setInterval(function(){
+      const f = document.getElementById('flashPetir');
+      const g = document.getElementById('garisPetir');
+      if(!f) return;
+      if(g){ g.style.left = (15+Math.random()*70) + '%'; g.classList.remove('nyambar'); void g.offsetWidth; g.classList.add('nyambar'); }
+      f.classList.remove('nyambar'); void f.offsetWidth; f.classList.add('nyambar');
+    }, 2800);
   } else {
     a.innerHTML = '<div class="sun"></div><div class="cloud cloud1"></div><div class="cloud cloud2"></div>';
   }
 }
 const SEGMEN = [{n:'Gadog - Ciawi',s:'MACET',d:'Antrean 2 km, buka-tutup ganjil genap'},{n:'Ciawi - Megamendung',s:'PADAT',d:'Rame, jalan pelan 20 km/j'},{n:'Megamendung - Cisarua',s:'LANCAR',d:'Lancar, bisa 40 km/j'},{n:'Cisarua - Puncak Pass',s:'PADAT',d:'Banyak parkir liar, hati-hati'}];
 window.refreshMacet = function(){
+  const btn = document.getElementById('btnRefreshMacet');
+  if(btn){ btn.textContent = '⏳ Lagi Refresh...'; }
   const jm = document.getElementById('jamMacet'); if(jm) jm.textContent = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const ls = document.getElementById('listSegmen'); if(!ls) return;
   ls.innerHTML = SEGMEN.map(function(x,i){
     return '<div class="segmen ' + (x.s=='MACET'?'macet':x.s=='PADAT'?'padat':'lancar') + '"><div class="no">' + (i+1) + '</div><div><b>' + x.n + ' - ' + x.s + '</b><span>' + x.d + '</span></div></div>';
   }).join('');
+  if(btn){ setTimeout(function(){ btn.textContent = '🔄 Refresh Macet'; }, 600); }
 };
 const JALUR = [{j:'Jalur Utama via Gadog',w:'35-60 menit',r:'Lancar',rec:true,ket:'Jalur paling cepet kalau nggak macet.',langkah:['Dari Dramaga ke Ciawi (20 menit)','Gadog naik ke Cisarua','Lanjut ke Puncak Pass']},{j:'Jalur Alternatif via Sukabumi',w:'50-80 menit',r:'Sepi',rec:false,ket:'Lebih jauh tapi sepi, cocok pas weekend.',langkah:['Dramaga - Ciawi - Sukabumi','Belok ke Cianjur - Cipanas','Naik dari Cipanas ke Puncak Pass']}];
 const lj = document.getElementById('listJalur');
 if(lj){ lj.innerHTML = JALUR.map(function(j){
-  return '<div class="jalur ' + (j.rec?'rekomendasi':'') + '">' + (j.rec?'<span class="badge hijau">REKOMENDASI AA</span>':'') + '<h3>' + j.j + '</h3><p>⏱️ ' + j.w + ' | 🚗 ' + j.r + '<br>' + j.ket + '</p><ol>' + j.langkah.map(function(s){return '<li>'+s+'</li>';}).join('') + '</ol><button class="btn btn2" style="margin:0" onclick="bukaMaps(\'' + j.j + '\')">📍 Buka di Maps</button></div>';
+  return '<div class="jalur ' + (j.rec?'rekomendasi':'') + '">' + (j.rec?'<span class="badge hijau">REKOMENDASI AA</span>':'') + '<h3>' + j.j + '</h3><p>⏱️ ' + j.w + ' | 🚗 ' + j.r + '<br>' + j.ket + '</p><ol>' + j.langkah.map(function(s){return '<li>'+s+'</li>';}).join('') + '</ol><button class="btn btn2 btn-glossy" style="margin:0" onclick="bukaMaps(\'' + j.j + '\')">📍 Buka di Maps</button></div>';
 }).join(''); }
 const KOTA = [{n:'Bogor Kota',q:'Bogor'},{n:'Jakarta',q:'Jakarta'},{n:'Depok',q:'Depok'},{n:'Tangerang',q:'Tangerang'}];
 const kb = document.getElementById('kotaBtn');
