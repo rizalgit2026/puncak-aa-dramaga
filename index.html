@@ -11,7 +11,7 @@
 
 <div class="card glossy">
 <h1>🌦️ PUNCAK AA DRAMAGA</h1>
-<p class="sub" id="jamUpdate">Memuat cuaca Puncak...</p>
+<p class="sub">🕐 <span id="jamRealtime">--:--:-- WIB</span><br><span id="jamUpdate">Memuat cuaca Puncak...</span></p>
 <div class="big" id="suhu">--°</div>
 <div class="status" id="kondisi">---</div>
 <div class="warn aman" id="peringatan">Memuat...</div>
@@ -46,25 +46,25 @@
 <button class="btn btn-glossy" style="flex:1;margin:0;background:#111;color:#fff;font-size:13px" onclick="gantiSumberCCTV('resmi')">🏛️ CEKPUNCAK RESMI</button>
 </div>
 <div class="monitor">
-<div class="monitor-top"><span class="live-dot"></span><span>🔴 LIVE</span><span id="cctvJudul2">GADOG</span><span class="rec">● REC</span></div>
+<div class="monitor-top"><span class="live-dot"></span><span>🔴 LIVE</span><span id="cctvJudul2">GADOG</span><span id="jamCCTV">--:--:-- WIB</span><span class="rec">● REC</span></div>
 <div id="cctvYoutube" style="position:relative">
-<iframe id="cctvUtama" src="https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1&playsinline=1&rel=0" allowfullscreen allow="autoplay"></iframe>
+<iframe id="cctvUtama" src="https://www.youtube.com/embed/Lw8fjG2yk78?autoplay=1&mute=1&playsinline=1&rel=0" allowfullscreen allow="autoplay"></iframe>
 <div style="position:absolute;inset:0;background:transparent;z-index:2"></div>
 </div>
 <div id="cctvResmi" style="display:none">
 <iframe src="https://cekpuncak.id" style="height:220px"></iframe>
 </div>
-<div class="monitor-bottom"><b id="cctvJudul">📹 CCTV SIMPANG GADOG - LIVE</b><br><small id="cctvKet">Kalau video di atas tulisannya "tidak tersedia", klik tombol CEKPUNCAK RESMI di atas, itu CCTV resmi Polres Bogor yang pasti jalan!</small></div>
+<div class="monitor-bottom"><b id="cctvJudul">📹 CCTV SIMPANG GADOG - LIVE</b><br><small id="cctvKet">Pintu masuk Puncak. Kalau video di atas tidak tersedia, klik tombol CEKPUNCAK RESMI di atas.</small></div>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
 <button class="btn btn-glossy" style="background:#ef4444;color:#fff;margin:0;font-size:13px" onclick="gantiCCTV('Gadog')">📹 GADOG</button>
 <button class="btn btn-glossy" style="background:#f97316;color:#fff;margin:0;font-size:13px" onclick="gantiCCTV('Cisarua')">📹 CISARUA</button>
-<button class="btn btn-glossy" style="background:#eab308;color:#111;margin:0;font-size:13px" onclick="gantiCCTV('GunungMas')">📹 GUNUNG MAS (BARU)</button>
+<button class="btn btn-glossy" style="background:#eab308;color:#111;margin:0;font-size:13px" onclick="gantiCCTV('GunungMas')">📹 GUNUNG MAS</button>
 <button class="btn btn-glossy" style="background:#22c55e;color:#111;margin:0;font-size:13px" onclick="gantiCCTV('Ciawi')">📹 CIAWI</button>
 </div>
 <button class="btn btn2 btn-glossy" onclick="bukaCCTV('Semua')">📹 BUKA SEMUA CCTV DI cekpuncak.id</button>
 <div style="margin-top:12px">
-<b>📹 CCTV Gunung Mas - Yang Baru, Dijamin Jalan:</b>
+<b>📹 CCTV Gunung Mas:</b>
 <div class="monitor-mini" style="position:relative"><iframe src="https://www.youtube.com/embed/N-wP_uSjWmE?autoplay=1&mute=1&playsinline=1&rel=0" style="height:180px" allowfullscreen allow="autoplay"></iframe><div style="position:absolute;inset:0;background:transparent;z-index:2"></div></div>
 </div>
 </div>
