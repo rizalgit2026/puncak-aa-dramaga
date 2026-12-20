@@ -24,20 +24,29 @@ window.ngomong = function(teks){
 };
 window.panduJalan = function(){ ngomong('Wilujeng sumping, Baraya! Dari Dramaga, ambil Jalan Raya Dramaga ke arah Bogor Kota, terus ke Ciawi, naik ke Puncak Pass. Kalau macet di Gadog, belok ke jalur alternatif via Ciawi - Sukabumi, lebih sepi. Hati-hati, jangan ngebut di turunan!'); };
 window.ceritaAa = function(){ ngomong('Saya Aa Dramaga, asli Dramaga Bogor. Dulu saya sering naik ke Puncak naik motor, kehujanan, macet-macetan. Makanya saya bikin web ini, biar Baraya nggak ngalamin nasib kayak saya. Cek cuaca dulu, cek macet dulu, baru gas!'); };
-// CCTV MONITOR
+// ===== CCTV BARU - UDAH GABUNG DI SINI =====
+window.gantiSumberCCTV = function(sumber){
+  const y = document.getElementById('cctvYoutube');
+  const r = document.getElementById('cctvResmi');
+  if(sumber == 'resmi'){ if(y) y.style.display = 'none'; if(r) r.style.display = 'block'; }
+  else { if(y) y.style.display = 'block'; if(r) r.style.display = 'none'; }
+};
 window.gantiCCTV = function(lokasi){
+  gantiSumberCCTV('youtube');
   const frame = document.getElementById('cctvUtama');
   const judul = document.getElementById('cctvJudul');
   const judul2 = document.getElementById('cctvJudul2');
   const ket = document.getElementById('cctvKet');
   if(!frame) return;
-  if(lokasi == 'Gadog'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV SIMPANG GADOG - LIVE'; if(judul2) judul2.textContent = 'GADOG'; ket.textContent = 'Pintu masuk Puncak, paling macet!'; }
-  else if(lokasi == 'Cisarua'){ frame.src = 'https://www.youtube.com/embed/AQd-p5hFtQo?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CISARUA - LIVE'; if(judul2) judul2.textContent = 'CISARUA'; ket.textContent = 'Depan Polsek Cisarua, tengah-tengah!'; }
-  else if(lokasi == 'GunungMas'){ frame.src = 'https://www.youtube.com/embed/WSa_OemHOr8?autoplay=1&mute=1'; judul.textContent = '📹 CCTV GUNUNG MAS - LIVE'; if(judul2) judul2.textContent = 'GUNUNG MAS'; ket.textContent = 'Arah Puncak Pass, sepi atau rame?'; }
-  else if(lokasi == 'Ciawi'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1'; judul.textContent = '📹 CCTV CIAWI / GADOG - LIVE'; if(judul2) judul2.textContent = 'CIAWI'; ket.textContent = 'Akses dari Tol Ciawi!'; }
-  ngomong('Saya ganti CCTV-nya ke ' + lokasi + ' ya, Baraya! Liat langsung macetnya!');
+  const base = '?autoplay=1&mute=1&playsinline=1&rel=0';
+  if(lokasi == 'Gadog'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4' + base; judul.textContent = '📹 CCTV SIMPANG GADOG - LIVE'; if(judul2) judul2.textContent = 'GADOG'; ket.textContent = 'Pintu masuk Puncak, paling macet!'; }
+  else if(lokasi == 'Cisarua'){ frame.src = 'https://www.youtube.com/embed/AQd-p5hFtQo' + base; judul.textContent = '📹 CCTV CISARUA - LIVE'; if(judul2) judul2.textContent = 'CISARUA'; ket.textContent = 'Depan Polsek Cisarua!'; }
+  else if(lokasi == 'GunungMas'){ frame.src = 'https://www.youtube.com/embed/N-wP_uSjWmE' + base; judul.textContent = '📹 CCTV GUNUNG MAS - LIVE (BARU)'; if(judul2) judul2.textContent = 'GUNUNG MAS'; ket.textContent = 'Yang baru, dijamin jalan!'; }
+  else if(lokasi == 'Ciawi'){ frame.src = 'https://www.youtube.com/embed/JJ3MWNYVCU4' + base; judul.textContent = '📹 CCTV CIAWI / GADOG - LIVE'; if(judul2) judul2.textContent = 'CIAWI'; ket.textContent = 'Akses dari Tol Ciawi!'; }
+  ngomong('Saya ganti CCTV-nya ke ' + lokasi + ' ya, Baraya!');
 };
 window.bukaCCTV = function(){ window.open('https://cekpuncak.id', '_blank'); ngomong('Saya bukain web resmi Polres Bogor ya, Baraya! Di situ ada semua CCTV Puncak lengkap!'); };
+// ===== SAMPAI SINI CCTV-nya =====
 window.bukaMaps = function(q){ window.open('https://www.google.com/maps/search/' + encodeURIComponent(q), '_blank'); };
 const LOKASI = [{n:'Puncak Pass',lat:-6.7,lon:107.02},{n:'Cisarua',lat:-6.68,lon:106.94},{n:'Cipanas',lat:-6.73,lon:107.04},{n:'Gadog',lat:-6.66,lon:106.88}];
 let lokAktif = 0;
@@ -51,7 +60,6 @@ if(boxLok){
     boxLok.appendChild(b);
   });
 }
-// REFRESH - BISA DITEKEN, ADA ANIMASI MUTER
 window.refreshCuaca = async function(){
   const btn = document.getElementById('btnRefreshCuaca');
   if(btn){ btn.classList.add('loading'); btn.textContent = '⏳ Lagi Refresh...'; }
@@ -100,7 +108,6 @@ function animasiCuaca(tipe){
     for(let i=0;i<18;i++) s += '<div class="cipratan" style="left:' + (Math.random()*100) + '%;animation-delay:' + (Math.random()*0.5) + 's"></div>';
     s += '<div class="cloud cloud1 cloud-gelap"></div><div class="cloud cloud2 cloud-gelap"></div><div class="flash" id="flashPetir"></div><div class="petir-garis" id="garisPetir"></div>';
     a.innerHTML = s;
-    // Petir nyambar random tiap 2.5 - 5 detik
     petirTimer = setInterval(function(){
       const f = document.getElementById('flashPetir');
       const g = document.getElementById('garisPetir');
