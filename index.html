@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaca + Jalur Puncak - Aa Dramaga</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f172a;color:white;padding:14px;overflow-x:hidden;padding-bottom:200px}
+.card{background:rgba(30,41,59,.92);padding:16px;border-radius:16px;margin-bottom:12px;position:relative;z-index:2}
+h1{font-size:19px;margin:0;text-align:center}
+p.sub{text-align:center;color:#94a3b8;font-size:13px;margin:6px 0 0}
+.big{font-size:58px;font-weight:900;text-align:center;margin:8px 0 0;line-height:1}
+.status{text-align:center;font-size:18px;font-weight:bold;margin:6px 0}
+.warn{padding:12px;border-radius:12px;text-align:center;font-weight:bold;font-size:15px}
+.warn.hujan{background:#ef4444}.warn.aman{background:#16a34a}.warn.waspada{background:#f59e0b;color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#0f172a;padding:12px;border-radius:12px;text-align:center}
+.item b{font-size:18px;display:block}.item span{font-size:12px;color:#94a3b8}
+.jam{overflow-x:auto;display:flex;gap:10px;padding-bottom:6px}
+.jam div{min-width:70px;background:#0f172a;padding:10px;border-radius:12px;text-align:center;font-size:13px}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;background:#22c55e;color:#111;font-weight:bold;font-size:14px;margin-top:8px;cursor:pointer}
+.btn2{background:#3b82f6;color:white}.btn3{background:#facc15;color:#111}
+.btn-suara{background:#a855f7;color:white}.btn-suara.off{background:#475569;color:#cbd5e1}
+.btn-pandu{background:#ff6b35;color:white;font-size:15px}
+.lokasi,.kota{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.lokasi button,.kota button{white-space:nowrap;padding:10px 14px;border-radius:20px;border:1px solid #334155;background:#0f172a;color:white;font-size:13px;font-weight:bold;cursor:pointer}
+.lokasi button.active{background:#22c55e;color:#111}
+.kota button.active{background:#f59e0b;color:#111;border-color:#f59e0b}
+iframe{width:100%;height:280px;border:0;border-radius:12px}
+small{color:#94a3b8}
+.jalur{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:13px;margin-bottom:10px}
+.jalur.rekomendasi{border:2px solid #22c55e;background:#14532d}
+.jalur h3{margin:0 0 6px;font-size:15px}
+.jalur p{margin:4px 0;font-size:13px;color:#cbd5e1;line-height:1.6}
+.jalur ol{margin:6px 0;padding-left:18px;font-size:13px;line-height:1.7;color:#e2e8f0}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:6px}
+.badge.hijau{background:#22c55e;color:#111}.badge.kuning{background:#facc15;color:#111}.badge.biru{background:#3b82f6;color:white}
+.nav{display:flex;gap:8px;margin-top:8px}
+.nav button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer}
+.volume{display:flex;align-items:center;gap:10px;margin-top:10px}.volume input{flex:1}
+#animasi{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.drop{position:absolute;top:-20px;width:2px;height:18px;background:linear-gradient(transparent,#a5f3fc);animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translateY(110vh)}}
+.flash{position:absolute;inset:0;background:white;opacity:0;animation:petir 4s infinite}
+@keyframes petir{0%,92%,96%,100%{opacity:0}93%{opacity:.7}95%{opacity:.2}}
+.sun{position:absolute;top:20px;right:20px;width:90px;height:90px;background:radial-gradient(circle,#fde047 0%,#facc15 40%,#f59e0b 70%,transparent 75%);border-radius:50%;box-shadow:0 0 60px 20px rgba(253,224,71,.6);animation:puter 12s linear infinite}
+.sun::after{content:'☀️';font-size:50px;position:absolute;top:18px;left:20px}
+@keyframes puter{to{transform:rotate(360deg)}}
+.cloud{position:absolute;background:white;border-radius:50px;opacity:.9;animation:jalan linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:white;border-radius:50%}
+.cloud::before{width:50px;height:50px;top:-25px;left:20px}.cloud::after{width:35px;height:35px;top:-18px;left:55px}
+@keyframes jalan{from{left:-180px}to{left:110%}}
+.cloud1{width:110px;height:35px;top:80px;animation-duration:35s}.cloud2{width:90px;height:30px;top:140px;animation-duration:48s;opacity:.7}
+
+/* ===== AA DRAMAGA - PRIA DEWASA SUNDA ===== */
+#aaDramaga{position:fixed;bottom:0;left:0;right:0;z-index:50;background:linear-gradient(180deg,transparent,#0f172a 18%);padding:10px 12px 12px;display:flex;gap:10px;align-items:flex-end}
+.pria{position:relative;width:92px;height:138px;flex-shrink:0}
+.pria .peci{position:absolute;top:0;left:20px;width:52px;height:22px;background:#111;border-radius:10px 10px 0 0;z-index:3;border:2px solid #333}
+.pria .peci::after{content:'';position:absolute;bottom:-3px;left:-2px;right:-2px;height:5px;background:#333;border-radius:3px}
+.pria .kepala{position:absolute;top:18px;left:18px;width:56px;height:58px;background:#e8b88a;border-radius:14px;border:2px solid #5a3a1a;z-index:2}
+.pria .alis{position:absolute;top:16px;left:7px;width:14px;height:4px;background:#111;border-radius:4px;box-shadow:24px 0 0 #111}
+.pria .mata{position:absolute;top:24px;left:11px;width:7px;height:9px;background:#111;border-radius:50%;box-shadow:22px 0 0 #111}
+.pria .kumis{position:absolute;top:38px;left:10px;width:36px;height:9px;background:#111;border-radius:0 0 12px 12px;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+.pria .mulut{position:absolute;top:46px;left:22px;width:13px;height:4px;background:#5a1a1a;border-radius:10px;transition:.15s;z-index:2}
+.pria.bicara .mulut{animation:ngomong .28s infinite alternate}
+@keyframes ngomong{from{height:4px}to{height:11px;width:18px;left:19px;border-radius:50%}}
+.pria .jenggot{position:absolute;top:52px;left:14px;width:28px;height:8px;background:#222;border-radius:0 0 10px 10px;opacity:.6}
+.pria .badan{position:absolute;top:74px;left:2px;width:88px;height:56px;background:#1e3a5f;border-radius:12px;border:2px solid #111;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;font-size:10px;font-weight:900;color:#facc15;text-align:center;line-height:1.2;z-index:1}
+.pria .badan::after{content:'🧔';position:absolute;bottom:2px;font-size:14px}
+.pria .tangan{position:absolute;top:82px;width:18px;height:40px;background:#e8b88a;border:2px solid #5a3a1a;border-radius:10px;z-index:2}
+.pria .tangan.kiri{left:-2px;transform:rotate(10deg)}
+.pria .tangan.kanan{right:-2px;transform-origin:top center;animation:dadah 1.3s ease-in-out infinite}
+@keyframes dadah{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(30deg)}}
+.pria .kaki{position:absolute;bottom:0;left:22px;width:16px;height:12px;background:#111;border-radius:4px;box-shadow:24px 0 0 #111}
+.bubble{flex:1;background:white;color:#111;padding:10px 12px;border-radius:14px 14px 14px 4px;font-size:13px;line-height:1.5;min-height:62px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.bubble b{color:#b45309}
+</style>
+</head>
+<body>
+<div id="animasi"></div>
+<h1>🌦️ CUACA + JALUR PUNCAK DARI KOTA KAMU</h1>
+<p class="sub">Ditemani Aa Dramaga, orang Dramaga asli!</p>
+
+<div class="card" style="border:2px solid #ff6b35">
+<b>🎤 AA DRAMAGA - Pemandu Kamu:</b>
+<p style="font-size:13px;color:#cbd5e1">Klik tombol di bawah, Aa Dramaga bakal ngomong jelasin cuaca + jalan Puncak pakai suara Sunda-Indonesia!</p>
+<button class="btn btn-pandu" onclick="aaBicara()">🎤 DENGARKAN PENJELASAN AA DRAMAGA</button>
+<button class="btn" style="background:#facc15;color:#111" onclick="tesSuara()">🔊 TES SUARA DULU - KLIK INI KALAU TADI NGGAK BUNYI</button>
+<button class="btn" style="background:white" onclick="stopBicara()">⏹️ BERHENTI NGOMONG</button>
+<div id="statusSuara" style="font-size:12px;color:#94a3b8;margin-top:6px">Status suara: Belum dites. Klik TES SUARA dulu ya.</div>
+<div style="font-size:12px;color:#facc15;margin-top:4px">⚠️ Kalau masih nggak bunyi: 1. Buka pakai Chrome (jangan penampil HTML) 2. Volume HP gedein 3. Jangan mode senyap 4. Izinkan Chrome bicara / putar suara</div>
+</div>
+
+<div class="card">
+<b>🔊 SUARA CUACA (Hujan / Petir):</b>
+<button id="btnSuara" class="btn btn-suara off" onclick="toggleSuara()">🔇 SUARA HUJAN MATI - KLIK UNTUK NYALAKAN</button>
+<div class="volume"><span>🔈</span><input type="range" min="0" max="100" value="60" oninput="setVolume(this.value)"><span>🔊</span></div>
+</div>
+
+<div class="card" style="border:2px solid #f59e0b">
+<b>📍 TEMAN KAMU DARI MANA? Klik Kota Asal:</b>
+<div class="kota" id="kotaBtn" style="margin-top:10px"></div>
+<div id="ruteKota" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+<b>🌦️ Pilih Lokasi Cuaca:</b>
+<div class="lokasi" id="lokasiBtn" style="margin-top:10px"></div>
+<p class="sub" id="waktu">Memuat...</p>
+<div class="big" id="suhu">--°</div>
+<div class="status" id="kondisi">Memuat...</div>
+<div id="alert" class="warn waspada">⏳ Cek data hujan...</div>
+<div class="grid" style="margin-top:12px">
+<div class="item"><span>💧 Hujan</span><b id="hujan">-- mm</b></div>
+<div class="item"><span>💨 Angin</span><b id="angin">-- km/j</b></div>
+<div class="item"><span>💦 Lembab</span><b id="lembab">--%</b></div>
+<div class="item"><span>👁️ Pandang</span><b id="pandang">-- km</b></div>
+</div>
+</div>
+
+<div class="card"><b>🕐 Per Jam Hari Ini</b><div class="jam" id="perjam" style="margin-top:10px"></div></div>
+
+<div class="card">
+<b>🛣️ JALUR ALTERNATIF - Kalau Gadog Macet</b>
+<div id="rekomendasiBox" style="background:#f59e0b;color:#111;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;margin-bottom:10px">⏳ Lagi cek jam...</div>
+<div class="jalur rekomendasi">
+<span class="badge kuning">⭐ JALUR ALTERNATIF PALING DISARANKAN SAAT GADOG MACET</span>
+<h3>Via Jonggol → Sukamakmur → Cipanas (Jalur Puncak 2)</h3>
+<p>📍 <b>Rute:</b> Cibubur / Cileungsi → Jonggol → Sukamakmur → Cipanas → Puncak<br>⏱️ <b>Waktu:</b> 1,5 - 2 jam, tapi jalan terus</p>
+<div class="nav"><button style="background:#3b82f6;color:white" onclick="nav('Cibubur','Cipanas via Sukamakmur')">🗺️ Navigasi Maps</button><button style="background:#22c55e" onclick="navWaze('Cibubur','Cipanas')">🚙 Waze</button></div>
+</div>
+<div class="jalur">
+<span class="badge biru">BUAT KE CIANJUR / ROMBONGAN BUS</span>
+<h3>Via Ciawi → Sukabumi → Cianjur → Cipanas</h3>
+<p>📍 <b>Rute:</b> Tol Bocimi keluar Ciawi → Sukabumi → Cianjur → Cipanas<br>⏱️ <b>Waktu:</b> 2,5 - 3 jam, tapi jalan besar, lancar</p>
+<div class="nav"><button style="background:#3b82f6;color:white" onclick="nav('Ciawi','Cianjur via Sukabumi')">🗺️ Navigasi Maps</button><button style="background:#22c55e" onclick="navWaze('Ciawi','Cianjur')">🚙 Waze</button></div>
+</div>
+</div>
+
+<div class="card">
+<b>🚗 PETA MACET LIVE - <span id="namaLokasiMap">Puncak Pass</span></b>
+<div style="margin-top:10px"><iframe id="mapsFrame" src="https://maps.google.com/maps?q=-6.7,106.99&z=13&output=embed"></iframe></div>
+<button class="btn btn2" onclick="bukaMaps()">🗺️ BUKA DI GOOGLE MAPS</button>
+<button class="btn btn3" onclick="bukaWaze()">🚙 BUKA DI WAZE</button>
+</div>
+
+<div class="card">
+<button class="btn" onclick="share()">📤 BAGIKAN KE GRUP WA</button>
+<button class="btn" style="background:white" onclick="load()">🔄 REFRESH CUACA</button>
+</div>
+
+<div id="aaDramaga">
+  <div class="pria" id="priaAnim">
+    <div class="peci"></div>
+    <div class="kepala"><div class="alis"></div><div class="mata"></div><div class="kumis"></div><div class="mulut"></div><div class="jenggot"></div></div>
+    <div class="tangan kiri"></div><div class="tangan kanan"></div>
+    <div class="badan">AA<br>DRAMAGA</div>
+    <div class="kaki"></div>
+  </div>
+  <div class="bubble" id="bubbleAa">Wilujeng sumping! Saya <b>Aa Dramaga</b> 👋<br>Orang Dramaga asli, Bogor. Klik tombol <b>🎤 Dengarkan</b> di atas, saya jelasin cuaca + jalan Puncak pakai suara!</div>
+</div>
+
+<script>
+let dataKota = {
+  "Jakarta Pusat": { emoji:"🏛️", info:"Jarak: ~70 km • Normal 1,5 jam • Kalau macet 3-4 jam",
+    rute:[
+      {judul:"JALUR UTAMA - Via Tol Jagorawi", badge:"REKOMENDASI PAGI HARI", badgeClass:"hijau", langkah:["Dari Jakpus → Tol Dalam Kota → Tol Jagorawi arah Bogor","Keluar Tol di <b>GADOG / CIAWI</b>","Belok kanan → Jl. Raya Puncak → Cisarua → Puncak Pass"], waktu:"1,5 jam kalau lancar", navDari:"Jakarta Pusat", navKe:"Puncak Pass via Gadog"},
+      {judul:"JALUR ALTERNATIF - Via Cibubur → Jonggol", badge:"PILIH INI KALAU WEEKEND", badgeClass:"kuning", langkah:["Dari Jakpus → Tol Jagorawi → keluar <b>CIBUBUR</b>","Lanjut ke Cileungsi → Jonggol → Sukamakmur","Terus ke Cipanas → tembus Puncak dari belakang"], waktu:"2 jam, tapi jalan terus", navDari:"Jakarta Pusat", navKe:"Cipanas via Sukamakmur"},
+    ]},
+  "Bekasi": { emoji:"🏭", info:"Jarak: ~65 km • Normal 1,5 jam • Kamu paling dekat ke Jonggol!",
+    rute:[
+      {judul:"JALUR TERBAIK DARI BEKASI - Via Jonggol", badge:"PALING DISARANKAN BUAT BEKASI", badgeClass:"hijau", langkah:["Dari Bekasi → ke <b>Cileungsi</b>","Lanjut ke <b>Jonggol → Sukamakmur → Cipanas</b>","Terus naik ke Puncak Pass dari arah Cipanas"], waktu:"1,5 - 2 jam", navDari:"Bekasi", navKe:"Cipanas via Jonggol Sukamakmur"},
+      {judul:"JALUR CADANGAN - Via Tol Japek → Jagorawi → Gadog", badge:"KALAU MAU LEWAT GADOG", badgeClass:"biru", langkah:["Dari Bekasi → Tol Jakarta-Cikampek → Tol JORR → Tol Jagorawi","Keluar Tol <b>Gadog</b> → Cisarua → Puncak"], waktu:"1,5 jam kalau jam 5 pagi", navDari:"Bekasi", navKe:"Puncak Pass via Gadog"},
+    ]},
+  "Tangerang Selatan": { emoji:"🏙️", info:"Jarak: ~85 km • Normal 2 jam • Paling jauh!",
+    rute:[
+      {judul:"JALUR UTAMA - Via Tol JORR → Jagorawi → Gadog", badge:"REKOMENDASI", badgeClass:"hijau", langkah:["Dari Tangsel → Tol JORR / Tol Serpong → Tol Jagorawi","Keluar Tol <b>Gadog</b> → Cisarua → Puncak"], waktu:"2 jam kalau pagi", navDari:"Tangerang Selatan", navKe:"Puncak Pass via Gadog"},
+      {judul:"JALUR ALTERNATIF - Via Parung → Ciawi", badge:"HEMAT TOL", badgeClass:"kuning", langkah:["Dari Tangsel → ke <b>Parung → Bogor → Ciawi</b>","Dari Ciawi naik ke Gadog → Cisarua → Puncak"], waktu:"2,5 jam tapi santai", navDari:"Tangerang Selatan", navKe:"Puncak via Parung Ciawi"},
+    ]},
+  "Depok": { emoji:"🏡", info:"Jarak: ~50 km • Normal 1 jam 15 menit • Paling dekat!",
+    rute:[
+      {judul:"JALUR UTAMA - Via Juanda → Ciawi → Gadog", badge:"PALING CEPAT", badgeClass:"hijau", langkah:["Dari Depok (Margonda) → Jl. Juanda → Jl. Raya Bogor","Lanjut ke <b>Ciawi → Gadog</b>","Belok kanan ke Jl. Raya Puncak → Cisarua → Puncak"], waktu:"1 jam 15 menit", navDari:"Depok", navKe:"Puncak Pass via Gadog"},
+      {judul:"JALUR ALTERNATIF - Via Tol Desari → Jagorawi", badge:"NYAMAN KALAU HUJAN", badgeClass:"biru", langkah:["Dari Depok → Tol Desari → Tol Jagorawi","Keluar <b>Gadog</b> → Puncak"], waktu:"1,5 jam", navDari:"Depok", navKe:"Puncak via Tol Desari"},
+    ]},
+  "Parung": { emoji:"🌾", info:"Jarak: ~45 km • Normal 1 jam!",
+    rute:[
+      {judul:"JALUR UTAMA - Via Parung → Ciawi → Gadog", badge:"PALING LURUS", badgeClass:"hijau", langkah:["Dari Parung → Jl. Raya Parung - Bogor → ke <b>Ciawi</b>","Dari Ciawi → <b>Gadog</b>","Belok kanan → Cisarua → Puncak Pass"], waktu:"1 jam - 1,5 jam", navDari:"Parung", navKe:"Puncak Pass via Gadog"},
+      {judul:"JALUR SANTAI - Via Parung → Sentul → Sukamakmur", badge:"ANTI MACET TOTAL", badgeClass:"kuning", langkah:["Dari Parung → ke <b>Sentul → Babakan Madang</b>","Lanjut ke <b>Sukamakmur → Cipanas → Puncak</b>"], waktu:"1,5 - 2 jam", navDari:"Parung", navKe:"Cipanas via Sentul Sukamakmur"},
+    ]},
+};
+let kotaAktif="Jakarta Pusat";
+let lastSuhu="--", lastKondisi="Cerah", lastHujan="0", lastAngin="0", lastLokasi="Puncak Pass";
+function renderKota(){
+  let h=document.getElementById('kotaBtn'); h.innerHTML='';
+  Object.keys(dataKota).forEach(k=>{
+    let b=document.createElement('button'); b.innerText=dataKota[k].emoji+' '+k;
+    if(k==kotaAktif) b.className='active';
+    b.onclick=()=>{ kotaAktif=k; renderKota(); tampilRute(); };
+    h.appendChild(b);
+  });
+}
+function tampilRute(){
+  let d=dataKota[kotaAktif];
+  let html=`<div style="background:#0f172a;padding:12px;border-radius:12px"><b>${d.emoji} DARI ${kotaAktif.toUpperCase()} KE PUNCAK</b><br><small>${d.info}</small></div>`;
+  d.rute.forEach((r,i)=>{
+    html+=`<div class="jalur ${i==0?'rekomendasi':''}"><span class="badge ${r.badgeClass}">${r.badge}</span><h3>${i+1}. ${r.judul}</h3><ol>`;
+    r.langkah.forEach(l=> html+=`<li>${l}</li>`);
+    html+=`</ol><p>⏱️ <b>Waktu:</b> ${r.waktu}</p><div class="nav"><button style="background:#3b82f6;color:white" onclick="nav('${r.navDari}','${r.navKe}')">🗺️ Navigasi Maps</button><button style="background:#22c55e" onclick="navWaze('${r.navDari}','${r.navKe}')">🚙 Navigasi Waze</button></div></div>`;
+  });
+  document.getElementById('ruteKota').innerHTML=html;
+}
+
+// ===== AA DRAMAGA BICARA - SUDAH DIPERBAIKI BIAR BUNYI =====
+let voicesLoaded=false;
+function loadVoices(){
+  let v = window.speechSynthesis.getVoices();
+  if(v.length>0) voicesLoaded=true;
+  document.getElementById('statusSuara').innerText = 'Suara HP ketemu: ' + v.length + ' suara. ' + (v.find(x=>x.lang.includes('id')) ? 'Ada suara Indonesia ✅' : 'Belum ada suara Indonesia, pakai suara default.');
+}
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+  setTimeout(loadVoices, 1000);
+}
+function ngomong(teks, onSelesai){
+  // Wajib: cancel dulu, resume, baru speak. Ini yang bikin kemarin nggak bunyi.
+  window.speechSynthesis.cancel();
+  setTimeout(()=>{
+    let ucap = new SpeechSynthesisUtterance(teks);
+    ucap.lang = 'id-ID';
+    ucap.rate = 0.95;
+    ucap.pitch = 0.7; // Lebih berat, kayak Aa-Aa dewasa, bukan bocil
+    ucap.volume = 1.0;
+    let voices = window.speechSynthesis.getVoices();
+    // Cari suara pria Indonesia / pria dulu
+    let indo = voices.find(v=>v.lang.includes('id-ID') && v.name.toLowerCase().includes('male')) || voices.find(v=>v.lang.includes('id')) || voices.find(v=>v.lang.includes('en')) || voices[0];
+    if(indo) ucap.voice = indo;
+    ucap.onstart = ()=>{ document.getElementById('priaAnim').classList.add('bicara'); };
+    ucap.onend = ()=>{ document.getElementById('priaAnim').classList.remove('bicara'); if(onSelesai) onSelesai(); };
+    ucap.onerror = (e)=>{ document.getElementById('statusSuara').innerText = 'Gagal bunyi: ' + e.error + '. Coba buka pakai Chrome & tes lagi.'; document.getElementById('priaAnim').classList.remove('bicara'); };
+    window.speechSynthesis.resume();
+    window.speechSynthesis.speak(ucap);
+  }, 150);
+}
+function tesSuara(){
+  document.getElementById('bubbleAa').innerHTML = `🎤 <b>Tes suara...</b><br>Kalau kedengeran suara saya, berarti suaranya udah bener!`;
+  document.getElementById('statusSuara').innerText = 'Lagi tes suara... gedein volume HP kamu!';
+  ngomong("Halo, saya Aa Dramaga dari Dramaga Bogor. Kalau suara saya kedengeran, berarti suaranya sudah berhasil. Wilujeng sumping di Puncak!", ()=>{
+    document.getElementById('statusSuara').innerText = 'Tes berhasil ✅ Suara udah bunyi! Sekarang klik Dengarkan Penjelasan.';
+    document.getElementById('bubbleAa').innerHTML = `Kedengeran kan suara Aa? 😄<br>Sekarang klik tombol <b>🎤 Dengarkan Penjelasan</b> buat dengerin info Puncak lengkap!`;
+  });
+}
+function aaBicara(){
+  let saranJalan = "";
+  if(parseFloat(lastHujan) >= 2.5) saranJalan = "Hujan gede, tong maksakeun berangkat! Tunda heula hiji nepi ka dua jam, antosan reda. Lamun maksakeun naek, jalan licin jeung rawan longsor di Cisarua.";
+  else if(lastKondisi.includes("HUJAN")) saranJalan = "Keur gerimis, siapkeun jas hujan, tong eureun di pinggir tebing.";
+  else saranJalan = "Cuacana aman, gas berangkat! Tapi tetep ati-ati, soalna siang biasana ujug-ujug hujan.";
+
+  let teks = `Wilujeng sumping, baraya! Saya Aa Dramaga, ti Dramaga Bogor. Saya jelasin kondisi Puncak ayeuna nya. Ayeuna di ${lastLokasi}, suhuna ${lastSuhu} derajat, kondisina ${lastKondisi}, hujan ${lastHujan} milimeter, angin ${lastAngin} kilometer per jam. ${saranJalan} Buat baraya ti ${kotaAktif}, saya saranin berangkat isuk-isuk biar teu kena macet. Lamun Gadog tos macet total, tong maksakeun lewat Gadog, candak jalur alternatif lewat Jonggol, Sukamakmur, teras ka Cipanas, jalanna sepi, pemandanganna sae pisan. Tong hilap cek peta macet di web ieu sateuacan berangkat. Hati-hati di jalan, selamat sampai Puncak!`;
+
+  document.getElementById('bubbleAa').innerHTML = `🎤 <b>Aa Dramaga lagi ngomong...</b><br>${teks}`;
+  ngomong(teks, ()=>{
+    document.getElementById('bubbleAa').innerHTML = `Tos Aa jelasin nya! 👋<br>Klik lagi tombol <b>🎤 Dengarkan</b> lamun hoyong ngadengekeun deui. Tong hilap cek peta macet heula sateuacan berangkat!`;
+  });
+}
+function stopBicara(){
+  window.speechSynthesis.cancel();
+  document.getElementById('priaAnim').classList.remove('bicara');
+  document.getElementById('bubbleAa').innerHTML = `Oke, Aa eureun heula nya! 😊<br>Klik tombol <b>🎤 Dengarkan</b> deui lamun hoyong Aa ngomong deui.`;
+}
+
+let lokasiList=[
+  {nama:'🏔️ Puncak Pass', lat:-6.7, lon:106.99},
+  {nama:'🚦 Gadog', lat:-6.657, lon:106.91},
+  {nama:'🏘️ Cipanas', lat:-6.725, lon:107.04},
+  {nama:'🏙️ Cianjur Kota', lat:-6.817, lon:107.14},
+  {nama:'🌧️ Bogor Kota', lat:-6.597, lon:106.806},
+  {nama:'🍓 Cisarua', lat:-6.68, lon:106.95},
+];
+let current=lokasiList[0];
+let currentKode=0, currentHujan=0;
+let audioCtx=null, rainGain=null, rainSource=null, thunderTimer=null, birdTimer=null, suaraAktif=false, volume=0.6;
+function setVolume(v){ volume=v/100; if(rainGain) rainGain.gain.value=volume*0.5; }
+function buatSuaraHujan(intensitas){
+  if(!audioCtx) return; stopSuaraHujan();
+  let len=audioCtx.sampleRate*2; let buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate); let data=buffer.getChannelData(0);
+  for(let i=0;i<len;i++) data[i]=Math.random()*2-1;
+  rainSource=audioCtx.createBufferSource(); rainSource.buffer=buffer; rainSource.loop=true;
+  let f1=audioCtx.createBiquadFilter(); f1.type='highpass'; f1.frequency.value=800;
+  let f2=audioCtx.createBiquadFilter(); f2.type='lowpass'; f2.frequency.value=4000;
+  rainGain=audioCtx.createGain(); rainGain.gain.value=volume*(0.25+intensitas*0.25);
+  rainSource.connect(f1); f1.connect(f2); f2.connect(rainGain); rainGain.connect(audioCtx.destination); rainSource.start();
+}
+function stopSuaraHujan(){ try{ if(rainSource) rainSource.stop(); }catch(e){} rainSource=null; }
+function bunyiPetir(){
+  if(!audioCtx||!suaraAktif) return;
+  let dur=1.5; let buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*dur,audioCtx.sampleRate); let d=buffer.getChannelData(0);
+  for(let i=0;i<d.length;i++){ let t=i/audioCtx.sampleRate; d[i]=(Math.random()*2-1)*Math.pow(1-t/dur,2)*Math.sin(t*80); }
+  let src=audioCtx.createBufferSource(); src.buffer=buffer; let g=audioCtx.createGain(); g.gain.value=volume*1.2; let f=audioCtx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=400;
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
+  thunderTimer=setTimeout(bunyiPetir,4000+Math.random()*5000);
+}
+function bunyiBurung(){
+  if(!audioCtx||!suaraAktif) return;
+  let o=audioCtx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(2500,audioCtx.currentTime); o.frequency.linearRampToValueAtTime(3200,audioCtx.currentTime+0.1); o.frequency.linearRampToValueAtTime(2200,audioCtx.currentTime+0.2);
+  let g=audioCtx.createGain(); g.gain.setValueAtTime(0,audioCtx.currentTime); g.gain.linearRampToValueAtTime(volume*0.25,audioCtx.currentTime+0.05); g.gain.linearRampToValueAtTime(0,audioCtx.currentTime+0.25);
+  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+0.3);
+  birdTimer=setTimeout(bunyiBurung,1500+Math.random()*2500);
+}
+function updateSuara(){
+  if(!suaraAktif||!audioCtx) return; clearTimeout(thunderTimer); clearTimeout(birdTimer); stopSuaraHujan();
+  if(currentKode>=95){ buatSuaraHujan(1); bunyiPetir(); }
+  else if(currentKode>=61||currentHujan>=2.5){ buatSuaraHujan(0.9); }
+  else if(currentKode>=51){ buatSuaraHujan(0.4); }
+  else if(currentKode<=2){ bunyiBurung(); }
+}
+function toggleSuara(){
+  let btn=document.getElementById('btnSuara');
+  if(!suaraAktif){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); suaraAktif=true; btn.className='btn btn-suara'; btn.innerText='🔊 SUARA HUJAN NYALA - KLIK UNTUK MATIKAN'; updateSuara(); }
+  else{ suaraAktif=false; clearTimeout(thunderTimer); clearTimeout(birdTimer); stopSuaraHujan(); if(audioCtx) audioCtx.close(); audioCtx=null; btn.className='btn btn-suara off'; btn.innerText='🔇 SUARA HUJAN MATI - KLIK UNTUK NYALAKAN'; }
+}
+function renderBtn(){
+  let h=document.getElementById('lokasiBtn'); h.innerHTML='';
+  lokasiList.forEach(l=>{ let b=document.createElement('button'); b.innerText=l.nama; if(l==current) b.className='active'; b.onclick=()=>{current=l; renderBtn(); load(); updateMap();}; h.appendChild(b); });
+}
+function updateMap(){ document.getElementById('namaLokasiMap').innerText=current.nama; document.getElementById('mapsFrame').src=`https://maps.google.com/maps?q=${current.lat},${current.lon}&z=13&output=embed`; }
+function bukaMaps(){ window.location.href = `https://www.google.com/maps/search/?api=1&query=${current.lat},${current.lon}`; }
+function bukaWaze(){ window.location.href = `https://www.waze.com/live-map/?lat=${current.lat}&lon=${current.lon}&zoom=13`; }
+function nav(dari,ke){ window.location.href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(dari)}&destination=${encodeURIComponent(ke)}&travelmode=driving`; }
+function navWaze(dari,ke){ window.location.href = `https://www.waze.com/live-map/?lat=${current.lat}&lon=${current.lon}&zoom=13`; }
+function setAnimasi(kode,hujanMm){
+  let box=document.getElementById('animasi'); box.innerHTML='';
+  if(kode>=61||hujanMm>=2.5){ document.body.style.background='#1e293b'; for(let i=0;i<80;i++){ let d=document.createElement('div'); d.className='drop'; d.style.left=Math.random()*100+'%'; d.style.animationDuration=(0.5+Math.random()*0.5)+'s'; box.appendChild(d); } if(kode>=95){ let f=document.createElement('div'); f.className='flash'; box.appendChild(f); } }
+  else if(kode<=1){ document.body.style.background='linear-gradient(#38bdf8,#0ea5e9)'; let s=document.createElement('div'); s.className='sun'; box.appendChild(s); }
+  else if(kode<=3){ document.body.style.background='linear-gradient(#64748b,#475569)'; ['cloud1','cloud2'].forEach(cls=>{ let c=document.createElement('div'); c.className='cloud '+cls; box.appendChild(c); }); }
+  else if(kode>=51){ document.body.style.background='#334155'; for(let i=0;i<40;i++){ let d=document.createElement('div'); d.className='drop'; d.style.left=Math.random()*100+'%'; d.style.animationDuration=(0.8+Math.random()*0.6)+'s'; box.appendChild(d); } }
+}
+function rekomendasiJalur(){
+  let now=new Date(); let jam=now.getHours(); let hari=now.getDay();
+  let box=document.getElementById('rekomendasiBox');
+  let weekend=(hari==0||hari==6);
+  if(weekend && jam>=8 && jam<=12){ box.innerText='🚨 HARI INI WEEKEND + JAM '+jam+':00 - Gadog DIPASTIKAN MACET! Langsung ambil Jalur via Jonggol - Sukamakmur!'; box.style.background='#ef4444'; box.style.color='white'; }
+  else if(jam>=14 && jam<=18){ box.innerText='⚠️ JAM '+jam+':00 - Jam rawan hujan + arus balik Puncak.'; box.style.background='#f59e0b'; box.style.color='#111'; }
+  else if(jam>=6 && jam<=9){ box.innerText='✅ JAM '+jam+':00 - Pagi ini Gadog masih lancar. Gas lewat Gadog - Cisarua!'; box.style.background='#22c55e'; box.style.color='#111'; }
+  else{ box.innerText='ℹ️ JAM '+jam+':00 - Cek peta macet dulu sebelum pilih jalur.'; box.style.background='#3b82f6'; box.style.color='white'; }
+}
+async function load(){
+  try{
+    let url=`https://api.open-meteo.com/v1/forecast?latitude=${current.lat}&longitude=${current.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,visibility&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=1`;
+    let res=await fetch(url); let j=await res.json(); let c=j.current;
+    document.getElementById('suhu').innerText=Math.round(c.temperature_2m)+'°';
+    document.getElementById('hujan').innerText=c.precipitation+' mm';
+    document.getElementById('angin').innerText=Math.round(c.wind_speed_10m)+' km/j';
+    document.getElementById('lembab').innerText=c.relative_humidity_2m+'%';
+    document.getElementById('pandang').innerText=(c.visibility/1000).toFixed(1)+' km';
+    document.getElementById('waktu').innerText=current.nama+' • Update: '+new Date(c.time).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' WIB';
+    let kode=c.weather_code; currentKode=kode; currentHujan=c.precipitation;
+    lastSuhu=Math.round(c.temperature_2m); lastHujan=c.precipitation; lastAngin=Math.round(c.wind_speed_10m); lastLokasi=current.nama;
+    let teks='Cerah';
+    if(kode==0) teks='☀️ CERAH TOTAL'; else if(kode<=2) teks='🌤️ CERAH BERAWAN'; else if(kode<=3) teks='☁️ MENDUNG'; else if(kode<=48) teks='🌫️ BERKABUT'; else if(kode<=67) teks='🌧️ HUJAN'; else if(kode<=77) teks='🌧️ HUJAN + BADAI'; else teks='⛈️ HUJAN PETIR';
+    lastKondisi=teks;
+    document.getElementById('kondisi').innerText=teks;
+    let alertBox=document.getElementById('alert');
+    if(c.precipitation>=2.5||kode>=65){alertBox.className='warn hujan';alertBox.innerText='⛔ HUJAN GEDE! Tunda dulu!';}
+    else if(c.precipitation>0||kode>=51){alertBox.className='warn waspada';alertBox.innerText='⚠️ WASPADA! Gerimis / Mendung Tebal!';}
+    else{alertBox.className='warn aman';alertBox.innerText='✅ AMAN! Cuaca Cerah, Gas!';}
+    setAnimasi(kode,c.precipitation); updateSuara();
+    let html=''; j.hourly.time.forEach((t,i)=>{ let jam=new Date(t).getHours(); let h=j.hourly; let icon=h.weather_code[i]>=61?'🌧️':h.weather_code[i]>=3?'☁️':h.weather_code[i]>=1?'🌤️':'☀️'; html+=`<div>${jam}:00<br>${icon}<br><b>${Math.round(h.temperature_2m[i])}°</b><br><small>☔ ${h.precipitation_probability[i]}%</small></div>`; });
+    document.getElementById('perjam').innerHTML=html;
+  }catch(e){ document.getElementById('kondisi').innerText='Gagal ambil data, cek internet!'; }
+}
+function share(){ let text='Ada Aa Dramaga yang jelasin Cuaca + Jalur Puncak pakai suara! Dengerin deh 🌦️🎤 '+location.href; window.open('https://wa.me/?text='+encodeURIComponent(text)); }
+renderKota(); tampilRute(); renderBtn(); updateMap(); load(); rekomendasiJalur();
+</script>
+</body>
+</html>
