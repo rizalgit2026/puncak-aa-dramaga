@@ -39,16 +39,27 @@
 </div>
 
 <div class="card">
-<h1>📹 CCTV Puncak Live</h1>
-<p class="sub">Liat macetnya langsung dari kamera, biar nggak ketipu!</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-<button class="btn" style="background:#ef4444;color:#fff;margin:0" onclick="bukaCCTV('Gadog')">📹 CCTV GADOG<br><small style="color:#fff;font-weight:normal">Paling macet!</small></button>
-<button class="btn" style="background:#f97316;color:#fff;margin:0" onclick="bukaCCTV('Ciawi')">📹 CCTV CIAWI<br><small style="color:#fff;font-weight:normal">Pintu masuk Puncak</small></button>
-<button class="btn" style="background:#eab308;color:#111;margin:0" onclick="bukaCCTV('Megamendung')">📹 CCTV MEGAMENDUNG<br><small style="color:#111;font-weight:normal">Tengah-tengah</small></button>
-<button class="btn" style="background:#22c55e;color:#111;margin:0" onclick="bukaCCTV('Puncak Pass')">📹 CCTV PUNCAK PASS<br><small style="color:#111;font-weight:normal">Paling atas</small></button>
+<h1>📹 CCTV Puncak LIVE</h1>
+<p class="sub">🔴 LIVE - Langsung dari kamera Polres Bogor. Klik tombol di bawah buat ganti kamera!</p>
+<div style="margin-top:12px">
+<iframe id="cctvUtama" src="https://www.youtube.com/embed/JJ3MWNYVCU4?autoplay=1&mute=1" style="height:220px" allowfullscreen allow="autoplay"></iframe>
+<p style="text-align:center;font-size:13px;margin:6px 0"><b id="cctvJudul">📹 CCTV SIMPANG GADOG - LIVE</b><br><small id="cctvKet">Pintu masuk Puncak, paling macet!</small></p>
 </div>
-<button class="btn btn2" onclick="bukaCCTV('Semua')">📹 LIAT SEMUA CCTV PUNCAK</button>
-<small>Source: CCTV Dishub Bogor + Lewatmana. Kalau satu nggak kebuka, coba yang lain ya, kadang CCTV-nya mati.</small>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+<button class="btn" style="background:#ef4444;color:#fff;margin:0;font-size:13px" onclick="gantiCCTV('Gadog')">📹 GADOG<br><small style="color:#fff">Simpang Gadog</small></button>
+<button class="btn" style="background:#f97316;color:#fff;margin:0;font-size:13px" onclick="gantiCCTV('Cisarua')">📹 CISARUA<br><small style="color:#fff">Depan Polsek</small></button>
+<button class="btn" style="background:#eab308;color:#111;margin:0;font-size:13px" onclick="gantiCCTV('GunungMas')">📹 GUNUNG MAS<br><small style="color:#111">Arah Puncak</small></button>
+<button class="btn" style="background:#22c55e;color:#111;margin:0;font-size:13px" onclick="gantiCCTV('Ciawi')">📹 CIAWI<br><small style="color:#111">Tol Ciawi</small></button>
+</div>
+<button class="btn btn2" onclick="bukaCCTV('Semua')">📹 BUKA SEMUA CCTV DI cekpuncak.id (Resmi Polres Bogor)</button>
+<small>Source: Pakuan Network + Polres Bogor. Kalau videonya hitam, klik tombolnya lagi / refresh, kadang YouTube-nya loading dulu 5 detik.</small>
+<div style="margin-top:12px">
+<b>📹 CCTV Lainnya - Scroll aja, langsung muter semua:</b>
+<p style="font-size:13px;margin:8px 0 4px">📹 CCTV Cisarua:</p>
+<iframe src="https://www.youtube.com/embed/AQd-p5hFtQo?autoplay=1&mute=1" style="height:180px" allowfullscreen allow="autoplay"></iframe>
+<p style="font-size:13px;margin:8px 0 4px">📹 CCTV Gunung Mas:</p>
+<iframe src="https://www.youtube.com/embed/WSa_OemHOr8?autoplay=1&mute=1" style="height:180px" allowfullscreen allow="autoplay"></iframe>
+</div>
 </div>
 
 <div class="card">
@@ -78,7 +89,7 @@
 <div class="mulut-aa"></div>
 <div class="nama">AA DRAMAGA</div>
 </div>
-<div class="bubble" id="bubbleAa">Assalamualaikum! Saya <b>Aa Dramaga</b>. Mau ke Puncak? Cek dulu cuaca + macet + CCTV di atas, biar aman. Klik tombol suara di atas biar saya yang ngomong!</div>
+<div class="bubble" id="bubbleAa">Assalamualaikum! Saya <b>Aa Dramaga</b>. Mau ke Puncak? Cek dulu CCTV live di atas, biar liat macetnya langsung! Klik tombol suara di atas biar saya yang ngomong!</div>
 </div>
 
 <script src="script.js"></script>
